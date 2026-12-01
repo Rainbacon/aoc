@@ -14,6 +14,7 @@ import qualified Problems2022 as P2022
 import qualified Problems2023 as P2023
 import qualified Problems2024 as P2024
 import qualified Problems2025 as P2025
+import qualified Problems2026 as P2026
 
 
 main :: IO ()
@@ -46,4 +47,5 @@ allProblems = M.fromList [("2015", P2015.problems)
                          ,("2023", P2023.problems)
                          ,("2024", P2024.problems)
                          ,("2025", P2025.problems)
+                         ,("2026", P2026.problems)
                          ]

@@ -1,6 +1,6 @@
 cabal-version: 1.12
 
--- This file has been generated from package.yaml by hpack version 0.37.0.
+-- This file has been generated from package.yaml by hpack version 0.39.6.
 --
 -- see: https://github.com/sol/hpack
 
@@ -145,6 +145,19 @@ library
       Problems2025.Problem7
       Problems2025.Problem8
       Problems2025.Problem9
+      Problems2026
+      Problems2026.Problem1
+      Problems2026.Problem10
+      Problems2026.Problem11
+      Problems2026.Problem12
+      Problems2026.Problem2
+      Problems2026.Problem3
+      Problems2026.Problem4
+      Problems2026.Problem5
+      Problems2026.Problem6
+      Problems2026.Problem7
+      Problems2026.Problem8
+      Problems2026.Problem9
       Utils
       Utils.Grid
       Utils.Parsing
