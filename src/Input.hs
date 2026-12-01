@@ -18,8 +18,10 @@ loadInput options = do
     let day = optDay options
     case inputType of
         Input -> do 
-            let fileName = U.join "/" ["data", year, day, show inputType]
+            let folderName = U.join "/" ["data", year, day]
+            let fileName = folderName ++ "/" ++ (show inputType)
             fileExists <- doesFileExist fileName
+            createDirectoryIfMissing True folderName
             if (not fileExists) then do
                 putStrLn ("Downloading input data for " ++ year ++ " day " ++ day)
                 content <- downloadFromAoc year day
