@@ -8,6 +8,7 @@ module Utils (
   , aStar
   , aStar'
   , mapPos
+  , mapPos'
   , inBounds
   , inBounds'
   , tostr
@@ -18,6 +19,8 @@ module Utils (
   , thd3
   , splitOn
   , dist
+  , distx
+  , disty
   , parallelMap
   , insertPaths
   , PrioQueue
@@ -40,8 +43,11 @@ type Line = (Point, Point)
 type Grid = M.Map Point Int
 
 mapPos :: [[a]] -> [(Point, a)]
-mapPos xs = concat $ zipWith mapPos' [0..] xs
-        where mapPos' i ys = zipWith (\j y -> ((i, j), y)) [0..] ys
+mapPos = concat . mapPos'
+
+mapPos' :: [[a]] -> [[(Point, a)]]
+mapPos' xs = zipWith mapPos'' [0..] xs
+         where mapPos'' i ys = zipWith (\j y -> ((i, j), y)) [0..] ys
 
 inBounds :: [[a]] -> Point -> Bool
 inBounds grid (x, y) = let mx = length grid 
@@ -54,6 +60,12 @@ inBounds' grid (x, y) = let (mx, my) = maximum $ M.keys grid
 
 dist :: Point -> Point -> Int
 dist (x1, y1) (x2, y2) = abs (x2 - x1) + abs (y2 - y1)
+
+distx :: Point -> Point -> Int
+distx (x1, _) (x2, _) = abs (x2 - x1)
+
+disty :: Point -> Point -> Int
+disty (_, y1) (_, y2) = abs (y2 - y1)
 
 data CompassDirection = N | S | E | W
     deriving (Eq, Ord, Show)

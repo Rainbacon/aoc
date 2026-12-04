@@ -7,6 +7,7 @@ module Utils.Grid (
   , displayGrid
   , Point
   , neighbors
+  , points
 ) where
 
 import Utils (Point, mapPos)
@@ -24,6 +25,9 @@ constructGridSkipEmpty = (M.map Y.fromJust) . (M.filter Y.isJust) . M.fromList .
 
 neighbors :: Point -> [Point]
 neighbors p@(a, b) = filter (/= p) [(a+x, b+y) | x <- [-1,0,1], y <- [-1,0,1]]
+
+points :: Grid a -> [Point]
+points = M.keys
 
 class GridShow a where
     toChar :: a -> Char
